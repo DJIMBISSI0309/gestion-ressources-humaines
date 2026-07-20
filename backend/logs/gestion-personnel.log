@@ -1,0 +1,43 @@
+2026-07-02 00:01:24 [http-nio-8081-exec-1] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 00:01:24 [http-nio-8081-exec-5] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Employe introuvable avec id = 'aaaaaaaa-0000-0000-0000-000000000001'
+2026-07-02 00:01:24 [http-nio-8081-exec-9] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 00:01:24 [http-nio-8081-exec-3] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Employe introuvable avec id = 'aaaaaaaa-0000-0000-0000-000000000001'
+2026-07-02 00:01:28 [http-nio-8081-exec-6] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000003'
+2026-07-02 00:01:28 [http-nio-8081-exec-9] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000004'
+2026-07-02 00:01:28 [http-nio-8081-exec-2] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000002'
+2026-07-02 00:01:28 [http-nio-8081-exec-1] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000001'
+2026-07-02 00:01:28 [http-nio-8081-exec-3] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000005'
+2026-07-02 00:01:28 [http-nio-8081-exec-5] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000001'
+2026-07-02 00:01:28 [http-nio-8081-exec-7] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000003'
+2026-07-02 00:01:28 [http-nio-8081-exec-8] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000005'
+2026-07-02 00:01:28 [http-nio-8081-exec-10] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000002'
+2026-07-02 00:01:28 [http-nio-8081-exec-4] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000004'
+2026-07-02 00:21:32 [http-nio-8081-exec-4] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 00:21:32 [http-nio-8081-exec-7] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Employe introuvable avec id = 'aaaaaaaa-0000-0000-0000-000000000001'
+2026-07-02 00:21:32 [http-nio-8081-exec-6] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Employe introuvable avec id = 'aaaaaaaa-0000-0000-0000-000000000001'
+2026-07-02 00:21:32 [http-nio-8081-exec-1] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 01:04:45 [http-nio-8081-exec-2] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Employe introuvable avec id = 'aaaaaaaa-0000-0000-0000-000000000001'
+2026-07-02 01:04:45 [http-nio-8081-exec-8] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 01:04:45 [http-nio-8081-exec-9] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 01:04:45 [http-nio-8081-exec-1] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Employe introuvable avec id = 'aaaaaaaa-0000-0000-0000-000000000001'
+2026-07-02 01:04:49 [http-nio-8081-exec-2] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 01:04:49 [http-nio-8081-exec-3] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Employe introuvable avec id = 'aaaaaaaa-0000-0000-0000-000000000001'
+2026-07-02 01:04:50 [http-nio-8081-exec-6] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 01:04:50 [http-nio-8081-exec-4] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Employe introuvable avec id = 'aaaaaaaa-0000-0000-0000-000000000001'
+2026-07-02 01:05:19 [http-nio-8081-exec-2] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000004'
+2026-07-02 01:05:19 [http-nio-8081-exec-9] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000003'
+2026-07-02 01:05:19 [http-nio-8081-exec-10] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000005'
+2026-07-02 01:05:19 [http-nio-8081-exec-4] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000001'
+2026-07-02 01:05:19 [http-nio-8081-exec-7] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000001'
+2026-07-02 01:05:19 [http-nio-8081-exec-1] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000003'
+2026-07-02 01:05:19 [http-nio-8081-exec-6] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000002'
+2026-07-02 01:05:19 [http-nio-8081-exec-5] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000004'
+2026-07-02 01:05:19 [http-nio-8081-exec-9] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000005'
+2026-07-02 01:05:19 [http-nio-8081-exec-2] WARN  c.h.e.exception.GlobalExceptionHandler — Ressource introuvable : Carriere introuvable avec employeId = 'eeeeeeee-0000-0000-0000-000000000002'
+2026-07-02 01:05:37 [http-nio-8081-exec-1] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 01:05:37 [http-nio-8081-exec-7] WARN  c.h.e.exception.GlobalExceptionHandler — Accès refusé : Access Denied
+2026-07-02 12:08:00 [GestionPersonnelPool:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool — GestionPersonnelPool - Thread starvation or clock leap detected (housekeeper delta=7h52m18s374ms404µs).
+2026-07-02 16:52:01 [GestionPersonnelPool:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool — GestionPersonnelPool - Thread starvation or clock leap detected (housekeeper delta=3h27s300ms525µs900ns).
+2026-07-02 19:42:46 [GestionPersonnelPool:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool — GestionPersonnelPool - Thread starvation or clock leap detected (housekeeper delta=2h51m1s467ms588µs800ns).
+2026-07-02 22:45:04 [GestionPersonnelPool:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool — GestionPersonnelPool - Thread starvation or clock leap detected (housekeeper delta=2h47m17s698ms300µs500ns).
+2026-07-02 23:28:33 [GestionPersonnelPool:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool — GestionPersonnelPool - Thread starvation or clock leap detected (housekeeper delta=5m59s257ms590µs200ns).

@@ -1,0 +1,253 @@
+# =============================================================
+#  Gestion du Personnel — Configuration principale (MySQL)
+# =============================================================
+
+server:
+  port: 8081
+  servlet:
+    context-path: /api/v1
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html
+  error:
+    include-message: never    # ne jamais exposer les messages d'erreur bruts
+
+spring:
+  application:
+    name: gestion-personnel
+
+  # ── Base de données MySQL ──────────────────────────────────
+  datasource:
+    url: jdbc:mysql://localhost:3306/gestion_personnel_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
+    username: stan
+    password: "stan1234"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: GestionPersonnelPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 600000          # 10 minutes
+      connection-timeout: 30000     # 30 secondes
+      max-lifetime: 1800000         # 30 minutes
+      auto-commit: false
+
+  # ── JPA / Hibernate ────────────────────────────────────────
+  jpa:
+    hibernate:
+      ddl-auto: none            # validate en prod, update en dev
+    show-sql: false
+    open-in-view: false             # désactiver pour éviter les N+1 silencieux
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: false
+        jdbc:
+          batch_size: 20
+          order_inserts: true
+          order_updates: true
+        # Hibernate Envers — audit
+        org.hibernate.envers.audit_table_suffix: _audit
+        org.hibernate.envers.store_data_at_delete: true
+        org.hibernate.envers.revision_field_name: rev
+        org.hibernate.envers.revision_type_field_name: rev_type
+
+  # ── Flyway — migrations automatiques ───────────────────────
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+    out-of-order: false
+    table: flyway_schema_history
+
+  # ── Upload multipart ────────────────────────────────────────
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 20MB
+      file-size-threshold: 2KB
+
+  # ── Jackson ─────────────────────────────────────────────────
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      fail-on-empty-beans: false
+    deserialization:
+      fail-on-unknown-properties: false
+    time-zone: UTC
+    date-format: yyyy-MM-dd HH:mm:ss
+
+  # ── Async (pour AuditLogService) ────────────────────────────
+  task:
+    execution:
+      pool:
+        core-size: 4
+        max-size: 16
+        queue-capacity: 100
+      thread-name-prefix: async-audit-
+
+# =============================================================
+#  JWT
+# =============================================================
+jwt:
+  # Clé HMAC-SHA512 — CHANGER EN PRODUCTION (min 64 octets base64)
+  secret: 7a8f9c2e1b4d6e3f0a5b8c2d9e4f1a3b7c6d2e5f0b4a9c8d3e7f2a1b6c5d4e3f8a9b0c1d2e3f4a5b6c7d8e9f0
+  expiration: 86400000        # 24h en ms
+  refresh-expiration: 604800000  # 7 jours en ms
+
+# =============================================================
+#  STOCKAGE FICHIERS
+# =============================================================
+app:
+  file-storage:
+    upload-dir: ./uploads
+    allowed-extensions: jpg,jpeg,png,webp,pdf
+    max-size-mb: 5
+  cors:
+    allowed-origins:
+      - http://localhost:5173    # React dev
+      - http://localhost:4200    # Angular dev
+      # - http://localhost:517    # autre service
+  conge:
+    droit-annuel-jours: 30       # jours de congé annuel par défaut
+
+# =============================================================
+#  SWAGGER / OPENAPI
+# =============================================================
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    display-request-duration: true
+    try-it-out-enabled: true
+  info:
+    title: API Gestion du Personnel
+    description: |
+      Système complet de gestion du personnel.
+      **Modules :** Personnel · Carrière · Recrutement · Congés · Employé self-service
+    version: 1.0.0
+    contact:
+      name: Équipe Développement
+      email: dev@gestion-personnel.cm
+  components:
+    security-schemes:
+      bearerAuth:
+        type: http
+        scheme: bearer
+        bearer-format: JWT
+
+# =============================================================
+#  ACTUATOR
+# =============================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Gestion du Personnel
+    version: 1.0.0
+
+# =============================================================
+#  LOGGING
+# =============================================================
+logging:
+  level:
+    root: WARN
+    com.gestion.personnel: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    org.flywaydb: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{40} — %msg%n"
+    file:    "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{40} — %msg%n"
+  file:
+    name: logs/gestion-personnel.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+
+---
+# =============================================================
+#  PROFIL DEV — ddl-auto: update, SQL affiché, logs DEBUG
+# =============================================================
+spring:
+  config:
+    activate:
+      on-profile: dev
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+logging:
+  level:
+    com.gestion.personnel: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
+
+---
+# =============================================================
+#  PROFIL TEST — H2 en mémoire, ddl-auto: create-drop
+# =============================================================
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false    # Flyway désactivé en test — Hibernate crée le schéma
+
+logging:
+  level:
+    com.gestion.personnel: DEBUG
+
+---
+# =============================================================
+#  PROFIL PROD — connexion sécurisée, ddl-auto: validate
+# =============================================================
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL:jdbc:mysql://mysql-prod:3306/gestion_personnel_db?useSSL=true&serverTimezone=UTC}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+logging:
+  level:
+    root: WARN
+    com.gestion.personnel: WARN
