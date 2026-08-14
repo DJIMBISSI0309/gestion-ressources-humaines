@@ -8,7 +8,7 @@ import org.hibernate.envers.Audited;
 @Entity
 @Table(name = "responsables_rh")
 @PrimaryKeyJoinColumn(name = "user_id")
-@DiscriminatorValue("RESPONSABLES_RH")
+@DiscriminatorValue("RESPONSABLE_RH")
 @Audited
 @Data
 @NoArgsConstructor

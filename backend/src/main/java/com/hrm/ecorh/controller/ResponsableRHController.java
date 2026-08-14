@@ -75,7 +75,7 @@ public class ResponsableRHController {
     @Operation(summary = "Désactiver un compte Employé")
     @PatchMapping("/{id}/desactivate")
     @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
-    public ResponseEntity<ApiResponse<EmployeResponse>> deactivateEmploye(
+    public ResponseEntity<ApiResponse<EmployeResponse>> desactivateEmploye(
             @PathVariable String id,
             @AuthenticationPrincipal UserDetails user,
             HttpServletRequest httpRequest) {

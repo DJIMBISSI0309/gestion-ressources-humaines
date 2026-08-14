@@ -86,6 +86,7 @@ public interface CarriereService{
      * @param size
      * @return
      */
+    
     Page<CompetenceResponse> getCompetences(String employeId,
                                                     int page, int size);
     
@@ -151,6 +152,7 @@ public interface CarriereService{
  * @param size
  * @return
  */
+ @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
 Page<MobiliteResponse> getMobilites(String employeId, int page, int size);
 
 /**

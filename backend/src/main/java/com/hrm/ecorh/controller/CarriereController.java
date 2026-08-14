@@ -58,7 +58,7 @@ public class CarriereController {
 
     @Operation(summary = "Obtenir la carrière complète d'un employé")
     @GetMapping("/employe/{employeId}")
-    @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
+    @PreAuthorize("hasAnyRole('EMPLOYE','RESPONSABLE_RH','ADMINISTRATEUR')")
     public ResponseEntity<ApiResponse<CarriereResponse>> getByEmploye(
             @PathVariable String employeId) {
         return ResponseEntity.ok(

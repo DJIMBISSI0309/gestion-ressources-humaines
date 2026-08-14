@@ -23,7 +23,7 @@ public class JwtTokenProvider {
     @Value("${jwt.secret}")
     private String jwtSecret;
 
-    @Value("${jwt.expiration}")
+    @Value("${jwt.expiration:600000}")
     private long jwtExpiration;
 
     // ── Génération ──────────────────────────────────────────────────────────
@@ -35,6 +35,10 @@ public class JwtTokenProvider {
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         return buildToken(userDetails.getUsername());
     }
+
+    public String generateToken(UserDetails userDetails) {
+       return buildToken(userDetails.getUsername());
+     }
 
     /**
      * Génère un token JWT à partir d'un email directement.
@@ -101,4 +105,6 @@ public class JwtTokenProvider {
     public long getExpirationMs() {
         return jwtExpiration;
     }
+
+  
 }

@@ -62,7 +62,7 @@ public class RecrutementController {
 
     @Operation(summary = "US-1 — Créer une candidature")
     @PostMapping("/candidats")
-    @PreAuthorize("hasRole('RESPONSABLE_RH')")
+    @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
     public ResponseEntity<ApiResponse<CandidatResponse>> createCandidat(
             @Valid @RequestBody CandidatRequest req,
             @AuthenticationPrincipal UserDetails user,
@@ -74,7 +74,7 @@ public class RecrutementController {
 
     @Operation(summary = "Modifier une candidature")
     @PutMapping("/candidats/{id}")
-    @PreAuthorize("hasRole('RESPONSABLE_RH')")
+    @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
     public ResponseEntity<ApiResponse<CandidatResponse>> updateCandidat(
             @PathVariable String id,
             @Valid @RequestBody UpdateCandidatRequest req,

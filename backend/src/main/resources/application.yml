@@ -93,7 +93,7 @@ spring:
 jwt:
   # Clé HMAC-SHA512 — CHANGER EN PRODUCTION (min 64 octets base64)
   secret: 7a8f9c2e1b4d6e3f0a5b8c2d9e4f1a3b7c6d2e5f0b4a9c8d3e7f2a1b6c5d4e3f8a9b0c1d2e3f4a5b6c7d8e9f0
-  expiration: 86400000        # 24h en ms
+  expiration: 600000       # 10min en ms
   refresh-expiration: 604800000  # 7 jours en ms
 
 # =============================================================
@@ -245,7 +245,7 @@ spring:
 
 jwt:
   secret: ${JWT_SECRET}
-  expiration: ${JWT_EXPIRATION:86400000}
+  expiration: ${JWT_EXPIRATION:600000}
 
 logging:
   level:

@@ -93,6 +93,7 @@ public interface RecrutementService {
      *@param httpReq
      *@return
     */
+    @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
     void deleteCandidat(String candidatId,
                                 String performedBy,
                                 HttpServletRequest httpReq);
@@ -193,7 +194,7 @@ List<RendezVousResponse> getPlanningDuJour();
  * @return
  * @throws BadRequestException
  */
-
+@PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
 List<RendezVousResponse> getPlanning(LocalDate from, LocalDate to);
 /**
  * 
@@ -202,11 +203,7 @@ List<RendezVousResponse> getPlanning(LocalDate from, LocalDate to);
  * @param size
  * @reutrn 
  */
+@PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
 Page<RendezVousResponse> getRendezVousCandidat(String candidatId,
                                                            int page, int size);
-
-
-
-    
-
 }

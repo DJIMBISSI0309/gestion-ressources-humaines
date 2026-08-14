@@ -28,6 +28,7 @@ public interface EmployeService {
     *@param httpReq
     *@return
     */
+    @PreAuthorize("hasAnyRole('EMPLOYE')")
      ProfilResponse updateProfil(String employeId,
                                         UpdateProfilRequest req,
                                         String performedBy,
@@ -41,6 +42,7 @@ public interface EmployeService {
     *@param httpReq
     *@return
     */ 
+    @PreAuthorize("hasAnyRole('EMPLOYE')")
     DemandeFormationResponse soumettreDemandeFormation(
             String employeId,
             DemandeFormationRequest req,
@@ -188,6 +190,7 @@ public interface EmployeService {
     *@return
     *@throws ConflictException
     */ 
+    @PreAuthorize("hasAnyRole('EMPLOYE')")
     DemandeCompetenceResponse soumettreDemandeCompetence(
             String employeId,
             DemandeCompetenceRequest req,
@@ -204,6 +207,7 @@ public interface EmployeService {
     *@return
     *@throws ResourceNotFoundException
     */ 
+    @PreAuthorize("hasAnyRole('EMPLOYE')")
     DemandeCompetenceResponse annulerDemandeCompetence(
             String employeId, String demandeId,
             String performedBy, HttpServletRequest httpReq); 

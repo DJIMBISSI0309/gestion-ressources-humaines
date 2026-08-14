@@ -160,7 +160,7 @@ import jakarta.servlet.http.HttpServletRequest;
    * @param annee
    * @return
    */  
-    @PreAuthorize("hasAnyRole('EMPLOYE')") 
+    @PreAuthorize("hasAnyRole('EMPLOYE','RESPONSABLE_RH','ADMINISTRATEUR')") 
     List<JourFerieResponse> getJoursFeries(String annee);
 
     /**
@@ -169,7 +169,7 @@ import jakarta.servlet.http.HttpServletRequest;
    * @param size
    * @return
    */ 
-  @PreAuthorize("hasAnyRole('EMPLOYE')") 
+  @PreAuthorize("hasAnyRole('EMPLOYE','RESPONSABLE_RH','ADMINISTRATEUR')") 
   Page<JourFerieResponse> getJoursFeriesPagine(String annee,
                                                           int page, int size);
   

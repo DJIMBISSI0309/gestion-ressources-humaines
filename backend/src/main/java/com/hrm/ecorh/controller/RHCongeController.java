@@ -92,6 +92,7 @@ public class RHCongeController {
 
     @Operation(summary = "US-2 — Valider ou refuser une demande de congé")
     @PatchMapping("/demandes/{id}/decision")
+    @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
     public ResponseEntity<ApiResponse<DemandeCongeResponse>> traiterDemande(
             @PathVariable String id,
             @Valid @RequestBody DecisionDemandeRequest req,
@@ -105,6 +106,7 @@ public class RHCongeController {
 
     @Operation(summary = "US-3 — Créer une demande de congé pour un employé")
     @PostMapping("/employes/{employeId}/demandes")
+    @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
     public ResponseEntity<ApiResponse<DemandeCongeResponse>> createDemande(
             @PathVariable String employeId,
             @Valid @RequestBody DemandeCongeRequest req,
@@ -120,6 +122,7 @@ public class RHCongeController {
 
     @Operation(summary = "US-4 — Modifier une demande de congé (EN_ATTENTE seulement)")
     @PutMapping("/demandes/{id}")
+    @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
     public ResponseEntity<ApiResponse<DemandeCongeResponse>> updateDemande(
             @PathVariable String id,
             @Valid @RequestBody UpdateDemandeCongeRequest req,
@@ -133,6 +136,7 @@ public class RHCongeController {
 
     @Operation(summary = "US-5 — Supprimer une demande de congé (hors APPROUVE)")
     @DeleteMapping("/demandes/{id}")
+    @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
     public ResponseEntity<ApiResponse<Void>> deleteDemande(
             @PathVariable String id,
             @AuthenticationPrincipal UserDetails user,
@@ -143,6 +147,7 @@ public class RHCongeController {
 
     @Operation(summary = "Annuler une demande approuvée")
     @PatchMapping("/demandes/{id}/annuler")
+    @PreAuthorize("hasAnyRole('RESPONSABLE_RH','ADMINISTRATEUR')")
     public ResponseEntity<ApiResponse<DemandeCongeResponse>> annulerDemande(
             @PathVariable String id,
             @AuthenticationPrincipal UserDetails user,
