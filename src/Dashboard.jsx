@@ -142,18 +142,7 @@ const Dashboard = () => {
     fetchStats();
   }, []);
 
-  // // Gestion de la sidebar mobile
-  // const handleDrawerToggle = () => {
-  //   setMobileOpen(!mobileOpen);
-  // };
-
-  // // Handle menu item click
-  // const handleMenuItemClick = (component) => {
-  //   setActiveComponent(component);
-  //   if (isMobile) {
-  //     setMobileOpen(false);
-  //   }
-  // };
+ 
 
   // ── Déconnexion ───────────────────────────────────────────────────
   const handleLogout = async () => {

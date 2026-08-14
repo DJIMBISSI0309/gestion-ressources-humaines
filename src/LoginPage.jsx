@@ -40,11 +40,11 @@ const LoginPage = () => {
 
      
 
-       if (!success || !data?.accessToken) {
+       if (!success || !data?.userId) {
         throw new Error(message || 'Réponse invalide du serveur');
       }
 
-      
+      // console.log(response.data); // <-- AJOUTE CE LOG
 
        //-------- Sauvegarde token + infos utilisateur ---------------------------
       saveSession(data);

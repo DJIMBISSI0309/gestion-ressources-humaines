@@ -3,10 +3,7 @@ import {
   Box, TextField, Button, Grid, Alert, CircularProgress, MenuItem,
 } from '@mui/material';
 
-// import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-// import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-// import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-// import frLocale from 'date-fns/locale/fr';
+
 import apiClient from '../api/apiClient';
 
 const TYPES_ENTRETIEN = [

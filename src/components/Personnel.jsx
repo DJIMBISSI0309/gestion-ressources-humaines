@@ -141,7 +141,7 @@ const notify = (message, severity='success') =>
   const handleDelete = async (row) => {
     if (!window.confirm(`Désactiver l'employé ${row.prenom} ${row.nom} ?`)) return;
     try {
-      await apiClient.patch(`/rh/employes/${row.id}/deactivate`);
+      await apiClient.patch(`/rh/employes/${row.id}/desactivate`);
       notify('Employé désactivé avec succès');
       fetchPersonnel();
     } catch (err) {
@@ -176,7 +176,7 @@ const notify = (message, severity='success') =>
         // Activation / désactivation
         if (formData.isActive !== selectedPersonnel.isActive) {
           await apiClient.patch(
-            `/rh/employes/${employeId}/${formData.isActive ? 'activate' : 'deactivate'}`
+            `/rh/employes/${employeId}/${formData.isActive ? 'activate' : 'desactivate'}`
           );
         }
       } else {

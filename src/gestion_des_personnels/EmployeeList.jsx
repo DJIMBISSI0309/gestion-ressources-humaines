@@ -53,32 +53,7 @@ const EmployeeList = () => {
       setLoading(false);
     }
   }, []); 
-  // useEffect(() => {
-  //   const fetchEmployees = async () => {
-  //     try {
-  //       const response = await axios.get('http://localhost:5000/employe/getAllEmployes', {
-  //         withCredentials: true
-  //       });
-  //       setEmployees(response.data);
-  //     } catch (error) {
-  //       setError("Erreur de chargement des employés");
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-  //   fetchEmployees();
-  // }, []);
 
-  // const handleDelete = async (id) => {
-  //   try {
-  //     await axios.delete(`http://localhost:5000/employe/deletEmployesBYID/${id}`, {
-  //       withCredentials: true
-  //     });
-  //     setEmployees(prev => prev.filter(emp => emp._id !== id));
-  //   } catch (error) {
-  //     console.error('Erreur de suppression:', error);
-  //   }
-  // };
 
   useEffect(() => {
     fetchEmployees(page);

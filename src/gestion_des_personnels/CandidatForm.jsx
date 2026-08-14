@@ -5,9 +5,7 @@ import {
   LinearProgress,
 } from '@mui/material';
 // import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-// import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-// import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-// import frLocale from 'date-fns/locale/fr';
+
 import {
   ArrowBack, Save, UploadFile, CheckCircle, Cancel,
 } from '@mui/icons-material';

@@ -164,35 +164,7 @@ const EmployeeLayout = () => {
          <Box sx={{flex:1, p:2,overflow:"auto" }}>
              <Outlet />  
           </Box>
-         {/* <AppBar
-            component="footer"
-            position="static"
-            elevation={1}
-            sx={{
-                bgcolor: "background.paper",
-                color: "text.primary",
-                borderTop: "1px solid #e0e0e0",
-            }}
-        >
-            <Toolbar
-                sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                }}
-            >
-                <Typography variant="body2">
-                    © {new Date().getFullYear()} ECORH System
-                </Typography>
         
-                <Typography variant="body2">
-                     Version 1.0.0
-                </Typography>
-        
-                <Typography variant="body2">
-                   Développé par CODECRAFTER
-                </Typography>
-            </Toolbar>
-        </AppBar> */}
       </Box>
       
     </Box>

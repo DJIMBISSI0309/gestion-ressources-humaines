@@ -11,10 +11,7 @@ import {
   Visibility as ViewIcon, Assessment as EvalIcon, Cancel as AnnulerIcon,
 } from '@mui/icons-material';
 
-// import { useNavigate } from 'react-router-dom';
-// import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-// import { LocalizationProvider, DatePicker } from '@mui/x-date-pickers';
-// import frLocale from 'date-fns/locale/fr';
+
 
 import apiClient from '../api/apiClient';
 // ── Constantes ──────────────────────────────────────────────────────
@@ -97,8 +94,8 @@ const EntretienList = () => {
         )
        );
        const merged=all
-       .filter(r=>r,status==='fulfilled')
-       .flatMap(r=>r.value.data.data.content ??[]);
+       .filter(r=>r.status === 'fulfilled')
+       .flatMap(r=>r.value.data.data.content ?? []);
        setRdvs(merged);
       }
       
@@ -108,6 +105,8 @@ const EntretienList = () => {
       setLoading(false);
     }
   },[candidats,filterCandidatId]);
+  
+   useEffect(() => { if (candidats.length > 0) fetchRdvs(); }, [fetchRdvs, candidats.length]);
 
 // ── Planifier ─────────────────────────────────────────────────────
   const openRdvDialog = () => {

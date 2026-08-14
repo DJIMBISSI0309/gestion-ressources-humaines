@@ -24,51 +24,7 @@ import CarriereList from './gestion_de_carriere/CarriereList';
 
 import { isTokenValid, getStoredUser, clearSession } from './api/apiClient';
 
-// // Protected Route component
-// const ProtectedRoute = ({ children, allowedRoles }) => {
-//   const [user, setUser] = useState(null);
-//   const [loading, setLoading] = useState(true);
 
-//   useEffect(() => {
-//     const checkAuth = async () => {
-//       const storedUser = JSON.parse(localStorage.getItem("loggedUser"));
-//       if (!storedUser?._id) {
-//         setLoading(false);
-//         return;
-//       }
-
-//       try {
-//         const response = await fetch(`http://localhost:5000/users/getuserBYID/${storedUser._id}`, {
-//           credentials: "include"
-//         });
-        
-//         if (response.ok) {
-//           const userData = await response.json();
-//           setUser(userData);
-//         }
-//       } catch (err) {
-//         console.error('Auth check failed:', err);
-//       }
-//       setLoading(false);
-//     };
-
-//     checkAuth();
-//   }, []);
-
-//   if (loading) {
-//     return <div>Loading...</div>;
-//   }
-
-//   if (!user) {
-//     return <Navigate to="/" replace />;
-//   }
-
-//   if (allowedRoles && !allowedRoles.includes(user.role)) {
-//     return <Navigate to={user.role === 'Employee' ? '/employee' : '/dashboard'} replace />;
-//   }
-
-//   return children;
-// };
 
 // =====================================================================
 //  ProtectedRoute
@@ -77,7 +33,7 @@ import { isTokenValid, getStoredUser, clearSession } from './api/apiClient';
 //    1. Présence d'un token JWT valide (non expiré)
 //    2. Que le rôle de l'utilisateur figure dans allowedRoles
 //
-//  → Plus d'appel réseau pour vérifier la session : le JWT est
+//    Plus d'appel réseau pour vérifier la session : le JWT est
 //    autosuffisant (signé par le backend, vérifié localement).
 // =====================================================================
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -109,6 +65,7 @@ function App() {
          {/* ── Routes publiques ─────────────────────────── */}
         <Route path="/"                 element={<LoginPage />} />
         <Route path="/recover-password" element={<RecoverPassword />} />
+        <Route path="/create-user" element={<CreateUserForm />} />
         
          {/* ── Dashboard RH / Admin ──────────────────────── */}
         <Route path="/dashboard" element={

@@ -42,12 +42,7 @@ const CreateUserForm = () => {
       return 'Le mot de passe doit contenir au moins 8 caractères, ' +
              'une majuscule, une minuscule et un chiffre.';
     }
-    // if (isEmploye && !matricule.trim()) {
-    //   return 'Le matricule est obligatoire pour un employé.';
-    // }
-    // if (isEmploye && !post.trim()) {
-    //   return 'Le poste est obligatoire pour un employé.';
-    // }
+    
     return null;
   };
 
@@ -152,7 +147,7 @@ const CreateUserForm = () => {
           {success && <div className="success-message">{success}</div>}
 
           <button type="submit" disabled={loading}>
-             {loading  ? 'Création en cours...' : Créer }
+             {loading  ? 'Création en cours...' : 'Créer' }
           </button>
         </form>
       </div>

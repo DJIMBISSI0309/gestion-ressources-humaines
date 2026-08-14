@@ -17,26 +17,33 @@ import axios from 'axios';
 export const BASE_URL = 'http://localhost:8081/api/v1';
 
 // Clés localStorage
-const TOKEN_KEY    = 'token';
-const AUTH_USER_KEY = 'authUser';   // remplace l'ancien "loggedUser"
+const AUTH_USER_KEY    = 'authUser';
+const SESSION_EXPIRY_KEY = 'sessionExpiry';  // remplace l'ancien "loggedUser"
 
 // ── Instance Axios ────────────────────────────────────────────────────────
 const apiClient = axios.create({
   baseURL: BASE_URL,
   headers: { 'Content-Type': 'application/json' },
   timeout: 15000,
+
+  withCredentials: true,
 });
 
 // ── Intercepteur requête : ajoute le Bearer token ─────────────────────────
+// apiClient.interceptors.request.use(
+//   (config) => {
+//     const token = localStorage.getItem(TOKEN_KEY);
+//     if (token) {
+//       config.headers.Authorization = `Bearer ${token}`;
+//     }
+//     return config;
+//   },
+//   (error) => Promise.reject(error)
+// );
+
 apiClient.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem(TOKEN_KEY);
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
+  (config) => config,
+  (error)  => Promise.reject(error)
 );
 
 // ── Intercepteur réponse : gère 401 / erreurs globales ───────────────────
@@ -59,7 +66,7 @@ apiClient.interceptors.response.use(
  *   { accessToken, expiresIn, userId, email, nom, prenom, role }
  */
 export function saveSession(authData) {
-  localStorage.setItem(TOKEN_KEY, authData.accessToken);
+  // localStorage.setItem(TOKEN_KEY, authData.accessToken);
 
   // On stocke un objet compatible avec l'ancien "loggedUser._id"
   const user = {
@@ -73,6 +80,13 @@ export function saveSession(authData) {
   localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
   // Alias "loggedUser" conservé pour les composants non encore migrés
   localStorage.setItem('loggedUser', JSON.stringify(user));
+
+  // Horodatage d'expiration — expiresIn est en secondes (depuis le serveur)
+  if (authData.expiresIn) {
+    const expiry = Date.now() + authData.expiresIn * 1000;
+     
+    localStorage.setItem(SESSION_EXPIRY_KEY, String(expiry));
+  }
 }
 
 /** Retourne l'utilisateur stocké ou null. */
@@ -84,28 +98,53 @@ export function getStoredUser() {
   }
 }
 
-/** Retourne le token JWT ou null. */
-export function getToken() {
-  return localStorage.getItem(TOKEN_KEY);
+
+
+// /** Retourne le token JWT ou null. */
+// export function getToken() {
+//   return localStorage.getItem(TOKEN_KEY);
+// }
+
+// /** Vérifie si le token JWT est présent ET non expiré. */
+// export function isTokenValid() {
+//   const token = getToken();
+//   if (!token) return false;
+//   try {
+//     // Décoder le payload Base64 (2e partie du JWT)
+//     const payload = JSON.parse(atob(token.split('.')[1]));
+//     // exp est en secondes, Date.now() en ms
+//     return payload.exp * 1000 > Date.now();
+//   } catch {
+//     return false;
+//   }
+// }
+
+
+/**
+ * Vérifie si la session locale est encore valide.
+ * On compare l'horodatage d'expiration (stocké au login)
+ * avec l'heure courante — sans jamais décoder le token JWT
+ * (qu'on ne voit de toute façon pas, il est httpOnly).
+ *
+ * Note : cette vérification est indicative côté frontend.
+ * La validation réelle est toujours faite par le serveur
+ * (qui vérifie la signature du cookie à chaque requête).
+ */
+export function isSessionValid() {
+  const user   = getStoredUser();
+  const expiry = localStorage.getItem(SESSION_EXPIRY_KEY);
+  
+
+  if (!user || !expiry) return false;
+  return Date.now() < Number(expiry);
 }
 
-/** Vérifie si le token JWT est présent ET non expiré. */
-export function isTokenValid() {
-  const token = getToken();
-  if (!token) return false;
-  try {
-    // Décoder le payload Base64 (2e partie du JWT)
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    // exp est en secondes, Date.now() en ms
-    return payload.exp * 1000 > Date.now();
-  } catch {
-    return false;
-  }
-}
+// Alias utilisé dans App.jsx (isTokenValid → isSessionValid)
+export const isTokenValid = isSessionValid;
 
 /** Efface toutes les données de session. */
 export function clearSession() {
-  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(SESSION_EXPIRY_KEY);
   localStorage.removeItem(AUTH_USER_KEY);
   localStorage.removeItem('loggedUser');
 }
